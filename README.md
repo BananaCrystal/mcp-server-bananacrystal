@@ -1,4 +1,6 @@
 # BananaCrystal MCP Server
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-bananacrystal-mcp-server-bananacrystal-b0baf384/badge.svg)](https://www.tensorblock.co/mcp/servers/github-bananacrystal-mcp-server-bananacrystal-b0baf384)
+
 
 **Give your AI agent a wallet: live FX rates, swaps and payments in 140+ local currencies.**
 
