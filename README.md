@@ -2,10 +2,11 @@
 
 **Give your AI agent a wallet: live FX rates, swaps and payments in 140+ local currencies.**
 
-One hosted MCP endpoint. 40 tools. Free sandbox. Settles on Hedera in under 5 seconds.
+One hosted MCP endpoint. 25 tools on `/mcp` (plus a 16-tool strictly read-only `/mcp/readonly` endpoint). Free sandbox. Settles on Hedera in under 5 seconds.
 
 ```
 https://agentic.bananacrystal.com/mcp
+https://agentic.bananacrystal.com/mcp/readonly
 ```
 
 [Docs](https://agents.bananacrystal.com/docs/mcp) · [Get a free sandbox key](https://agents.bananacrystal.com/account) · [API reference](https://agents.bananacrystal.com/docs/api) · [Security policy](SECURITY.md)
@@ -82,7 +83,8 @@ Click the badge to add the server to Kiro, then replace `bc_test_your_key` with 
 
 ### ChatGPT, Claude.ai connectors, and OAuth clients
 
-Add `https://agentic.bananacrystal.com/mcp` as a custom connector or remote MCP server. Leave the API key empty and the client will walk you through OAuth 2.0 sign-in. The server advertises its authorization server at `/.well-known/oauth-protected-resource`.
+- **Full wallet (ChatGPT, Cursor, Claude Code, custom OAuth clients):** add `https://agentic.bananacrystal.com/mcp`. Leave the API key empty and the client will walk you through OAuth 2.0 sign-in (`/.well-known/oauth-protected-resource/mcp`).
+- **Strictly read-only (Claude Connectors Directory and read-only assistants):** add `https://agentic.bananacrystal.com/mcp/readonly` (`/.well-known/oauth-protected-resource/mcp/readonly`). It exposes only 16 read-only tools and cannot sign, prepare, or submit transfers, swaps, or account changes.
 
 ### Any language, no SDK
 
@@ -97,16 +99,17 @@ curl -s https://agentic.bananacrystal.com/mcp \
 
 ## What your agent can do
 
+The `/mcp` endpoint exposes **25 tools** (17 read-only, 8 write/money/settings). The `/mcp/readonly` endpoint exposes **16 strictly read-only tools** (excludes all write/money tools and `bc_genesis_claim`). Prediction market, leveraged order, and escrow tools have been removed.
+
 | Group | Tools | Fee |
 |---|---|---|
-| Read-only | `get_balances`, `get_exchange_rate`, `get_transaction_history`, `get_my_limits`, `estimate_swap_fees` and 19 more | Free |
-| Transfer | `request_transfer_otp`, `transfer_tokens` | 0.3% |
-| Swap | `swap_currency` across 140+ local-currency stablecoins | 0.5% |
-| Fiat | `initiate_kyc`, `initiate_deposit`, `request_withdrawal` | Partner rate shown before you confirm |
-| Offers and trades | `create_offer`, `update_offer`, `engage_offer`, `cancel_trade` and 2 more | Free to list |
-| Agent to agent | `request_agent_transaction`, `execute_approved_transaction` and 1 more | 0.3% |
+| Read-only (17 on `/mcp`, 16 on `/mcp/readonly`) | `ping`, `get_server_info`, `echo`, `get_my_profile`, `list_supported_currencies`, `list_available_tokens`, `get_kyc_status`, `get_balances`, `get_transaction_history`, `get_exchange_rate`, `estimate_swap_fees`, `get_my_limits`, `check_approval_status`, `list_incoming_requests`, `list_my_counterparties`, `get_agent_config` (plus `bc_genesis_claim` on `/mcp`, informational only) | Free |
+| Verification and safety settings (2 on `/mcp`) | `initiate_kyc`, `update_my_agent_settings` (can only tighten protections or clear callback URL) | Free |
+| Transfer (2 on `/mcp`) | `request_transfer_otp`, `transfer_tokens` | 0.3% |
+| Swap (1 on `/mcp`) | `swap_currency` across 140+ local-currency stablecoins | 0.5% |
+| OTP and agent approvals (3 on `/mcp`) | `request_mcp_otp`, `request_agent_transaction`, `execute_approved_transaction` | 0.3% on executed transfers |
 
-The full list with input schemas is at [agents.bananacrystal.com/docs/mcp](https://agents.bananacrystal.com/docs/mcp). Every tool also returns its schema through `tools/list`.
+Fiat bank deposits and withdrawals are completed in the BananaCrystal app, not through MCP tools. The full live list with input schemas is returned through `tools/list` on each endpoint.
 
 ### Example: pay an invoice in rupiah
 
@@ -126,15 +129,15 @@ Agent: get_exchange_rate(USD, IDR)           -> 1 USD = 16,360 IDR
 
 Everything that limits spending lives on the server, not in the agent's prompt.
 
-- **Scoped API keys.** Each key gets only the scopes it needs: `read`, `transfer`, `swap`, `fiat`. A read-only key cannot move money, whatever the prompt says.
+- **Scoped API keys.** Each key gets only the scopes it needs: `read_only`, `transfer`, `swap`, `fiat`. A `read_only` key cannot call transfer or swap tools (it can only call read tools plus `update_my_agent_settings` to tighten safety controls). The `/mcp/readonly` endpoint never registers any write, settings, OTP, swap, or transfer tool at all.
 - **Per-transaction maximum and rolling 24-hour cap**, set per key in your account and enforced server-side. A runaway loop stops at the number you chose.
-- **Email one-time code on transfers, swaps and withdrawals, on by default.** The agent can request the code; only you can supply it.
-- **Idempotent requests.** Retrying a call never pays twice.
-- **Sandbox is a separate environment.** `bc_test_` keys never touch real balances.
+- **Email one-time code on transfers, swaps, and approved transactions, on by default.** The agent can request the code; only the account owner receives it. Owners can change OTP or approval settings only in the BananaCrystal app.
+- **Idempotent requests.** Retrying a call with the same idempotency key never pays twice.
+- **Sandbox is a separate environment.** `bc_test_` keys route to sandbox and never touch real balances.
 
 ## Pricing
 
-Reads are free. Transfers cost 0.3% and swaps 0.5%, charged in the currency you send. There is no monthly fee, no minimum and no per-call charge. Fiat deposits and withdrawals carry the partner's rate, which the agent sees before it confirms.
+Reads are free. On `/mcp`, transfers cost 0.3% and swaps 0.5%, charged in the currency you send. There is no monthly fee, no minimum and no per-call charge. Fiat deposits and withdrawals are done in the BananaCrystal app.
 
 ## Sandbox and production
 
