@@ -1,16 +1,27 @@
 {
   "name": "bananacrystal-mcp",
   "version": "1.2.0",
-  "description": "Live FX rates across 140+ local currencies, wallet balances, fee estimates, and transaction history. Use /mcp/readonly for read-only access or /mcp for swaps and transfers.",
+  "description": "Live FX rates, balances, swaps, and payments in 140+ currencies (plus read-only /mcp/readonly).",
   "author": "BananaCrystal <sales@bananacrystal.com>",
   "homepage": "https://agents.bananacrystal.com/docs/mcp",
   "repository": "https://github.com/BananaCrystal/mcp-server-bananacrystal",
   "license": "MIT",
-  "keywords": ["mcp", "payments", "fx", "stablecoin", "wallet", "fintech", "hedera", "agent-payments"],
+  "keywords": [
+    "mcp",
+    "payments",
+    "fx",
+    "stablecoin",
+    "wallet",
+    "fintech",
+    "hedera",
+    "agent-payments"
+  ],
   "mcpServers": {
     "bananacrystal": {
       "url": "https://agentic.bananacrystal.com/mcp",
-      "headers": { "x-api-key": "${BANANACRYSTAL_API_KEY}" }
+      "headers": {
+        "x-api-key": "${BANANACRYSTAL_API_KEY}"
+      }
     }
   }
 }

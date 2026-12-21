@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.bananacrystal/mcp",
   "title": "BananaCrystal: FX rates, balances, swaps and payments in 140+ currencies",
-  "description": "Live FX rates, balances, swaps and payments in 140+ local currencies. Also offers a read-only /mcp/readonly endpoint.",
+  "description": "Live FX rates, balances, swaps, and payments in 140+ currencies (plus read-only /mcp/readonly).",
   "version": "1.2.0",
   "websiteUrl": "https://agents.bananacrystal.com/docs/mcp",
   "repository": {
@@ -13,7 +13,9 @@
     {
       "src": "https://raw.githubusercontent.com/BananaCrystal/mcp-server-bananacrystal/main/assets/icon-512.png",
       "mimeType": "image/png",
-      "sizes": ["512x512"]
+      "sizes": [
+        "512x512"
+      ]
     }
   ],
   "remotes": [
