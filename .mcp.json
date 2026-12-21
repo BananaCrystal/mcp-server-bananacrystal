@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "bananacrystal": {
+      "type": "http",
+      "url": "https://agentic.bananacrystal.com/mcp/readonly"
+    }
+  }
+}

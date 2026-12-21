@@ -42,9 +42,9 @@ We will not take legal action against researchers who follow these rules and rep
 
 ## How the server protects you
 
-- **API keys are scoped.** A key carries only the scopes it was created with (`read`, `transfer`, `swap`, `fiat`). The server rejects any tool call outside the key's scope.
+- **API keys are scoped.** A key carries only the scopes it was created with (`read_only`, `transfer`, `swap`, `fiat`). The server rejects any tool call outside the key's scope. On `/mcp/readonly`, no write, settings, OTP, swap, or transfer tool is registered at all.
 - **Spending limits are enforced server-side.** Per-transaction maximum and a rolling 24-hour cap are set per key and checked on every call. Nothing in the agent's prompt can raise them.
-- **Transfers, swaps and withdrawals require a one-time code by default**, sent to the account holder's email. The agent can request a code but never receives it.
+- **Transfers, swaps, and approved transactions on `/mcp` require a one-time code by default**, sent to the account holder's email. The agent can request a code but never receives it. Owners can only change OTP/approval settings in the authenticated BananaCrystal app.
 - **Requests are idempotent.** A retried call with the same idempotency key is not executed twice.
 - **Keys are shown once.** We store a hash. If you lose a key, revoke it and create a new one at agents.bananacrystal.com/account.
 - **Sandbox and production are separate environments.** Test keys cannot reach real balances.
