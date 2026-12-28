@@ -83,7 +83,8 @@ Click the badge to add the server to Kiro, then replace `bc_test_your_key` with 
 
 ### ChatGPT, Claude.ai connectors, and OAuth clients
 
-- **Full wallet (ChatGPT, Cursor, Claude Code, custom OAuth clients):** add `https://agentic.bananacrystal.com/mcp`. Leave the API key empty and the client will walk you through OAuth 2.0 sign-in (`/.well-known/oauth-protected-resource/mcp`).
+- **Full wallet (any client that can send a header):** add `https://agentic.bananacrystal.com/mcp` with your API key in the `x-api-key` header, as in the config above. The key's scopes decide what the agent can do.
+- **Sign in with OAuth, no key (ChatGPT, Cursor, Claude Code, custom OAuth clients):** add `https://agentic.bananacrystal.com/mcp` and leave the API key empty. The client will walk you through OAuth 2.0 sign-in (`/.well-known/oauth-protected-resource/mcp`). An app connected this way is view only: it can read balances, rates and history, and cannot send or swap.
 - **Strictly read-only (Claude Connectors Directory and read-only assistants):** add `https://agentic.bananacrystal.com/mcp/readonly` (`/.well-known/oauth-protected-resource/mcp/readonly`). It exposes only 16 read-only tools and cannot sign, prepare, or submit transfers, swaps, or account changes.
 
 ### Any language, no SDK
