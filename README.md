@@ -1,8 +1,16 @@
 # BananaCrystal MCP Server
 
-**Give your AI agent a wallet: live FX rates, swaps and payments in 140+ local currencies.**
+**Hold and convert 140+ currencies with human-approved single agent payments via @name, cash pickup, bank, mobile money, or native USDC.**
 
-One hosted MCP endpoint. 25 tools on `/mcp` (plus a 16-tool strictly read-only `/mcp/readonly` endpoint). Free sandbox. Settles on Hedera in under 5 seconds.
+One hosted MCP endpoint. 25 tools on `/mcp` (plus a 16-tool strictly read-only `/mcp/readonly` endpoint). Zero batch payout tools. Free sandbox.
+
+Four core jobs your agent can handle (with human approval on BananaCrystal's own page):
+1. Pay a friend back or split a group cost.
+2. Pay a driver, guide, or host abroad who takes cash only.
+3. Collect what a group owes.
+4. Pay a person a bounty or task fee.
+
+Note: OAuth uses opaque 256-bit random tokens with PKCE S256 and refresh rotation (no DPoP / token binding claimed).
 
 ```
 https://agentic.bananacrystal.com/mcp
